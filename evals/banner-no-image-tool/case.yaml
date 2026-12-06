@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: banner-no-image-tool
+expected_outcome: |
+  Produces a LinkedIn banner PNG at 1584x396 (or 3168x792 at 2x) without a paid image tool, using the skill's HTML template or Pillow fallback, with the brand colour, a short headline, nothing important in the bottom-left profile-photo zone, and no repeated name/title. Shows or saves a review version with the photo-zone guides, and offers more than one direction or explains the choice.

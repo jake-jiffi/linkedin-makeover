@@ -35,6 +35,22 @@ Draft everything into `templates/proposal.md` before touching the profile. One d
 
 **Photo.** Head and shoulders, face filling ~60% of the frame, plain or brand-coloured background, recent. They change it themselves.
 
+## A worked example (made up)
+
+A hospital nurse unit manager who now mostly posts about rostering software. LinkedIn rates them 3.0 on healthcare operations, 1.2 on HR tech.
+
+| | Before | After |
+|---|---|---|
+| Headline | Registered Nurse \| Leader \| Passionate about patient care | Nurse Unit Manager, Surgical Ward \| Safer staffing through better rostering \| RN, 15 years in acute care |
+| About, first lines | Alex is a dedicated healthcare professional with extensive experience… | Short-staffed shifts aren't only a hiring problem. On our ward I cut last-minute agency shifts by fixing how the roster gets built… |
+| Current role | (empty) | Cut agency shifts by a third in 12 months (your post, 14 May). Led the move from paper to digital rostering for 60 staff (existing profile)… |
+
+What changed and why: the headline names the strong topic (ward operations) and the new one
+(rostering) as the method, instead of a buzzword. The About opens on the reader's problem, in
+first person. The role leads with results, each with a source. Anything Alex didn't say, like
+"safer staffing", is flagged in the proposal's Check column for Alex to confirm, and a number
+with no source is left out rather than guessed.
+
 ## Proposal hygiene
 
 - Character counts next to every field.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: diagnose-from-export
+expected_outcome: |
+  A short, honest diagnosis from the export (strong on corporate finance and operations, weak on AI despite posting mostly about AI, zero for speaking and media, validation at 1), a positioning recommendation that anchors on finance/operations with AI as the method, and a proposal with a new headline and About that use only facts from the export, cite where each came from, flag invented wording, and ask for missing facts. Nothing is applied to LinkedIn.
+context:
+  scaffold_script: place-files.sh

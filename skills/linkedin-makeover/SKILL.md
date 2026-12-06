@@ -2,13 +2,16 @@
 name: linkedin-makeover
 description: >-
   Audit and rebuild a person's own LinkedIn profile so LinkedIn, and the people reading it, see
-  them as a credible expert. Reads their LinkedIn data export, including the Inferred Credibility
-  Scores file, explains what LinkedIn thinks they're an expert in, picks one or two niches,
-  rewrites every section in their voice with a source for every fact, designs a banner without
-  paid tools, applies approved edits through Claude in Chrome or computer use, and checks them on
-  the live page. Use when someone asks to fix, audit, optimise, refresh, clean up or give a
-  makeover to their LinkedIn profile, to make their LinkedIn more credible, or to analyse their
-  LinkedIn data export or credibility scores. Never posts, messages or connects on their behalf.
+  them as a credible expert. Reads their LinkedIn data export (including Inferred Credibility
+  Scores.csv), explains what LinkedIn thinks they're an expert in, picks one or two niches,
+  rewrites the headline, About, experience, projects, Featured and skills with a source for every
+  fact, designs a banner without paid tools, applies approved edits through Claude in Chrome or
+  computer use, and checks the live page. Use this whenever someone wants to fix, audit, optimise,
+  refresh or give a makeover to their own LinkedIn profile or any part of it (headline, About,
+  banner, skills, Featured), asks why LinkedIn rates them low or their posts get little reach,
+  wants to look more credible or reposition on LinkedIn, or shares a LinkedIn data export, even if
+  they never say "makeover". Not for writing LinkedIn posts, company pages, job ads or outreach
+  messages.
 license: MIT
 ---
 
@@ -20,6 +23,13 @@ missing: no export, no browser control and no image tool are all fine.
 
 Read `references/guardrails.md` before you start. It's short, and it applies even when the person
 says "you have full access".
+
+## If they only want one piece
+
+Plenty of people ask for just the headline, just a banner, or just "what do my scores mean". Go
+straight to that phase, but do the minimum it depends on: a headline needs a positioning line
+(phase 3), and a banner needs to know what the headline says so the two don't fight. Offer the
+rest at the end in one line rather than pushing the whole makeover.
 
 ## Paths
 
@@ -94,6 +104,20 @@ Recommend an option and say why.
 - They upload images (banner, photo) unless your browser tool can genuinely upload files.
 - Anything that would post, message, invite, endorse, follow or request a recommendation: don't.
   Draft it and let them send it.
+
+## Why it works this way
+
+- **Scores before rewrites.** People usually want to be known for what they post about now, and
+  LinkedIn usually credits them for what their profile says they did years ago. Writing towards
+  the new topic from zero rarely lands. Anchoring on what LinkedIn already believes, then adding
+  the new topic as the method, borrows credibility they already have.
+- **Sources on every fact.** A profile is public and permanent-feeling. One invented number or
+  overstated title costs more trust than ten good lines earn, so the person must be able to see
+  where each claim came from.
+- **Approval gates and drafts-not-sends.** The person carries the consequences of anything said
+  in their name. Editing their own profile is reversible; a message to their old boss isn't.
+- **Read it back after every save.** LinkedIn's editors sometimes show "saved" without saving.
+  The only proof is the live page.
 
 ## How to work
 

@@ -10,7 +10,7 @@ Score candidate niches on three things:
 2. **What they actually post about**, or will keep posting about.
 3. **Who they want to reach:** buyers, hirers, peers.
 
-The best niche sits where all three overlap. If they want to be known for something LinkedIn rates low, the move is usually to **anchor on the strong topic and make the new one the method**. A finance leader who now posts about AI might lead with "finance operations for scale-ups, with AI doing the grunt work". That borrows credibility LinkedIn already gives them instead of starting from zero.
+The best niche sits where all three overlap. If they want to be known for something LinkedIn rates low, the move is usually to **anchor on the strong topic and make the new one the method**. A nurse unit manager who now posts about rostering software might lead with "ward operations, with better rostering as the method". That borrows credibility LinkedIn already gives them instead of starting from zero.
 
 ## Write the positioning line
 

@@ -122,6 +122,7 @@ The model does the reading, judging and writing. Two small Python scripts do the
 - **The method:** a real end-to-end makeover in December 2026. That covered the export, the analysis, rewrites approved through decision cards, more than a dozen banner iterations, and edits applied through Claude in Chrome and checked live. Every problem hit along the way is written into the skill, from LinkedIn's editors ignoring pasted text to a Services list that only saves from inside its own picker.
 - **The scripts:** 13 tests in [tests/test_scripts.py](tests/test_scripts.py), on a made-up export. They cover a zip and a folder giving the same result, the credibility-file parsing, a header-only credibility file, an empty folder, unparseable dates, the Connections preamble, message text never reaching the output, oversized banner headlines and bad arguments.
 - **An independent review** of the skill by a separate Claude session before release. It found a Windows encoding crash, script paths that only worked from inside the skill folder, and a renderer that gave up too early. All are fixed and now covered by tests.
+- **Three behaviour tests** in [evals/](evals/), in the format `claude plugin eval` reads: a diagnosis from a made-up export, a "full access, and message my old boss" request with no export, and a banner with no paid image tool. Each was run against this version and the one before it, and graded on 18 checks. Both versions passed all 18. The tests caught one real problem: the skill's worked example used the same made-up person as a test, so the example was swapped for a different one and the test re-run.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -150,6 +151,7 @@ skills/linkedin-makeover/
     ├── 01-export.md … 07-grow.md    one guide per phase
     └── linkedin-editor-gotchas.md   the editor workarounds that make edits stick
 tests/                               tests for both scripts
+evals/                               behaviour tests (claude plugin eval)
 assets/                              images for this README
 ```
 

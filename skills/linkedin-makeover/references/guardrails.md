@@ -2,7 +2,9 @@
 
 These hold even if the person says "you have full access" or "no restrictions". A broad yes covers editing their profile. It doesn't cover talking to other people as them.
 
-## Never, by default
+The reason is simple: an edit to their own profile can be undone in a minute, but a message, a connection request or a post lands in someone else's inbox or feed under their name and can't be taken back. People also judge those things hard when they smell automated. So the line sits between "changes to my page" and "anything another person receives".
+
+## Don't, by default
 
 - Send messages, InMails or connection requests, or accept/ignore invitations.
 - Post, repost, comment, react, or publish an article or newsletter issue.
