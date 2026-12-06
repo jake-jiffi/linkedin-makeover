@@ -1,0 +1,14 @@
+{
+  "name": "jake-jiffi",
+  "owner": {
+    "name": "Jake Shelley"
+  },
+  "description": "Claude skills by Jake Shelley",
+  "plugins": [
+    {
+      "name": "linkedin-makeover",
+      "source": "./",
+      "description": "Audit and rebuild your own LinkedIn profile with Claude."
+    }
+  ]
+}

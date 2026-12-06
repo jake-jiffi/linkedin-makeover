@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  LinkedIn banner template. 1584 x 396 CSS px; render at 2x for a sharp 3168 x 792 PNG.
+
+  Copy this file into your working folder, replace every {{...}} placeholder and the CSS
+  variables, then render:
+    python3 <skill folder>/scripts/render_banner.py banner.html --out banner.png
+  Add ?guides=1 to the URL (or --guides to the script) to see the profile-photo
+  and mobile-crop danger zones. Never ship a render with guides on.
+
+  Layout rules that came out of real iterations:
+  - The profile photo covers the bottom-left. Nothing important in the red zone.
+  - Mobile crops the sides and shows the banner small: headline text >= 44px.
+  - One idea, max ~12 words. The headline below the banner does the SEO work.
+  - Logos: same visual height, centred in equal columns, one colour treatment.
+  - Don't repeat your name and title; LinkedIn prints them right under the banner.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #EEF4FF;          /* use the lightest tint of the brand colour */
+    --ink: #0B1B3A;         /* headline colour */
+    --accent: #3B6CF6;      /* one accent colour */
+    --muted: #51607A;
+    --font-head: "Georgia", "Times New Roman", serif;
+    --font-body: "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1584px; height: 396px; overflow: hidden; }
+  body { background: var(--bg); font-family: var(--font-body); color: var(--ink); position: relative; }
+
+  /* Decorative layer: soft shapes so the banner isn't flat. Swap for brand illustrations. */
+  .blob { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .55; }
+  .b1 { width: 520px; height: 520px; right: -140px; top: -260px; background: radial-gradient(circle, var(--accent) 0%, transparent 70%); opacity: .18; }
+  .b2 { width: 380px; height: 380px; left: 520px; bottom: -260px; background: radial-gradient(circle, var(--accent) 0%, transparent 70%); opacity: .12; }
+
+  /* Content sits right of the photo zone. */
+  .content { position: absolute; left: 500px; right: 64px; top: 56px; display: flex; flex-direction: column; gap: 18px; }
+  .eyebrow { font-size: 20px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-family: var(--font-head); font-weight: 600; font-size: 54px; line-height: 1.08; max-width: 900px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .chips { display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { font-size: 18px; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(0,0,0,.08); color: var(--muted); }
+
+  /* Optional proof row along the bottom. Delete the block if you have no logos you may use. */
+  .logos { position: absolute; left: 500px; right: 64px; bottom: 34px; display: grid; grid-template-columns: auto repeat(var(--cols, 6), 1fr); align-items: center; gap: 18px; }
+  .logos .label { font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; white-space: nowrap; }
+  .logos img { max-height: 34px; max-width: 130px; justify-self: center; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: .8; }
+
+  /* Guides (only with ?guides=1) */
+  .guide { position: absolute; display: none; pointer-events: none; font: 14px/1.2 monospace; color: #b00; padding: 6px; }
+  body.guides .guide { display: block; }
+  .g-photo { left: 0; top: 160px; width: 470px; height: 236px; background: rgba(255,0,0,.18); border: 2px dashed #d00; }
+  .g-mobile-l { left: 0; top: 0; width: 120px; height: 396px; background: rgba(255,140,0,.15); border-right: 2px dashed #e80; }
+  .g-mobile-r { right: 0; top: 0; width: 120px; height: 396px; background: rgba(255,140,0,.15); border-left: 2px dashed #e80; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="content">
+    <div class="eyebrow">{{EYEBROW e.g. For first-time founders}}</div>
+    <h1>{{HEADLINE, one idea, with one <em>accent phrase</em>}}</h1>
+    <div class="chips">
+      <span class="chip">{{PROOF 1 e.g. Award 2026}}</span>
+      <span class="chip">{{PROOF 2 e.g. 10 years at X}}</span>
+    </div>
+  </div>
+
+  <!-- Optional logo row. Uncomment it only when you have logos you're allowed to show.
+  <div class="logos" style="--cols: 6">
+    <span class="label">Trusted by</span>
+    <img src="logos/client-a.png" alt="Client A">
+  </div>
+  -->
+
+  <div class="guide g-photo">PROFILE PHOTO ZONE (approx.) keep clear</div>
+  <div class="guide g-mobile-l">mobile crop</div>
+  <div class="guide g-mobile-r">mobile crop</div>
+
+  <script>
+    if (new URLSearchParams(location.search).get("guides") === "1") document.body.classList.add("guides");
+  </script>
+</body>
+</html>

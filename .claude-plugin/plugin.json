@@ -1,0 +1,20 @@
+{
+  "name": "linkedin-makeover",
+  "displayName": "LinkedIn Makeover",
+  "version": "1.0.0",
+  "description": "Audit and rebuild your own LinkedIn profile with Claude: analyse your data export and Inferred Credibility Scores, pick a niche, rewrite every section, render a banner without paid tools, and apply approved edits with browser control.",
+  "author": {
+    "name": "Jake Shelley",
+    "url": "https://github.com/jake-jiffi"
+  },
+  "repository": "https://github.com/jake-jiffi/linkedin-makeover",
+  "license": "MIT",
+  "keywords": [
+    "linkedin",
+    "profile",
+    "personal-brand",
+    "credibility",
+    "computer-use"
+  ],
+  "homepage": "https://github.com/jake-jiffi/linkedin-makeover"
+}

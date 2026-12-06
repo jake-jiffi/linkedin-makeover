@@ -1,0 +1,8 @@
+# Never commit anyone's export or outputs
+*.zip
+/linkedin-makeover/
+Complete_LinkedInDataExport*/
+Basic_LinkedInDataExport*/
+*.csv
+__pycache__/
+.DS_Store
