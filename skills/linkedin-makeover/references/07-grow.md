@@ -1,6 +1,15 @@
-# Phase 7: Follow-up (what the profile alone can't fix)
+# Phase 7: Close the off-profile gaps and track them
 
-Profile edits move some scores. The rest need time, behaviour or other people. Give the person a ranked list, by impact on their weakest scores against effort. Write `follow-up.md`; don't do any outreach for them.
+Profile edits move some scores. The rest need time, behaviour or other people. Those gaps are already in `credibility-plan.md`; this phase works through them with the person, one at a time. Don't do any outreach for them.
+
+## The loop, per gap
+
+1. Say what the gap is and why it matters for their focus, in one or two lines.
+2. Offer the smallest real step and what you can do for it now: a draft recommendation ask, three talk pitches with real events and dates, a 12-week post plan, a list of awards with deadlines.
+3. Do or draft it, then mark the gap: `--mark "G6=doing: pitched two meetups"`.
+4. Move to the next gap, or stop when they've had enough for today and say what's next.
+
+When they come back later, start by updating the plan from what they tell you, then pick up the next gap. Mark a gap `done` only when the thing has happened (the talk was given, the recommendation is live) or a re-export shows the score reached its target.
 
 ## Levers by score
 
@@ -22,8 +31,8 @@ If they want ChatGPT/Claude/Perplexity to name them: consistent bio on their own
 
 ## Re-measure
 
-- Set a reminder to request a new larger archive in **about 3 months**. Topic scores recompute rarely.
-- Run the analyser again and compare with the saved `export-summary.json`. Report what moved and what didn't, honestly. If nothing moved, say so.
+- Set a reminder to request a new larger archive in **about 3 months**. Topic scores recompute rarely. If your environment can schedule a check-in, offer one.
+- Run the analyser on the new export, then `credibility_path.py` with the same `--out`. It keeps every gap's status, target and notes, records the new score, and closes gaps that reached their target. Report what moved and what didn't, honestly. If nothing moved, say so, and suggest what to try next.
 
 ## Drafts you can offer
 

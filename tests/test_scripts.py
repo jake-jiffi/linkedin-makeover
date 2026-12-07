@@ -1,4 +1,4 @@
-"""Tests for the two helper scripts. Standard library only (Pillow tests skip if it's missing).
+"""Tests for the helper scripts and the built app files. Standard library only (Pillow tests skip if it's missing).
 
     python3 -m unittest discover -s tests -v
 """
@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "linkedin-makeover" / "scripts"
 ANALYSE = SCRIPTS / "analyse_export.py"
 RENDER = SCRIPTS / "render_banner.py"
+PATH = SCRIPTS / "credibility_path.py"
 
 
 def load(path):
@@ -174,6 +175,87 @@ class RenderTests(unittest.TestCase):
         from PIL import Image
         self.assertEqual(Image.open(self.tmp / "b.png").size, (3168, 792))
         self.assertIn("too long", r.stderr)
+
+
+def summary(ai=1.29, honours=1, snapshot="2026-11-30"):
+    """A minimal export-summary.json shaped like analyse_export.py's output."""
+    return {"credibility": {
+        "last": snapshot,
+        "topics": [{"topic": "Corporate Finance & Accounting", "latest": 3.31},
+                   {"topic": "AI Tools & Applications", "latest": ai}],
+        "notability": [{"category": "Honors", "latest": honours},
+                       {"category": "Event speaker", "latest": 0},
+                       {"category": "Public reach", "latest": 1},
+                       {"category": "Aggregated notability score", "latest": 1.21}],
+        "expertise": {"FP&A": {"Validation and influence": 1, "Role and scope": 4}}}}
+
+
+class PathTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, "-I", str(PATH), *args, "--out", str(self.tmp / "out")],
+                              capture_output=True, text=True)
+
+    def write(self, name, data):
+        f = self.tmp / name
+        f.write_text(json.dumps(data), encoding="utf-8")
+        return str(f)
+
+    def plan(self):
+        return json.loads((self.tmp / "out" / "credibility-plan.json").read_text(encoding="utf-8"))
+
+    def test_gaps_targets_and_unmatched_focus(self):
+        r = self.run_cli(self.write("s.json", summary()), "--focus", "AI Tools,Underwater basketry")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        gaps = {g["area"]: g for g in self.plan()["gaps"]}
+        self.assertEqual(gaps["Topic: AI Tools & Applications"]["target"], 3.31)
+        self.assertIn("Notability: Honors", gaps)
+        self.assertIn("FP&A: Validation and influence", gaps)
+        self.assertNotIn("FP&A: Role and scope", gaps)          # already at target
+        self.assertNotIn("Notability: Public reach", gaps)      # not something a plan can act on
+        md = (self.tmp / "out" / "credibility-plan.md").read_text(encoding="utf-8")
+        self.assertIn('no score called "Underwater basketry"', md)
+        self.assertLess(md.index("Honors"), md.index("Event speaker"))  # profile edits first
+
+    def test_rerun_keeps_status_and_target_and_closes_by_score(self):
+        self.run_cli(self.write("s1.json", summary()), "--focus", "AI Tools")
+        ids = {g["area"]: g["id"] for g in self.plan()["gaps"]}
+        r = self.run_cli("--mark", f"{ids['Notability: Event speaker']}=doing: pitched a meetup")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.run_cli(self.write("s2.json", summary(ai=3.5, honours=3, snapshot="2027-03-01")))
+        gaps = {g["area"]: g for g in self.plan()["gaps"]}
+        ai = gaps["Topic: AI Tools & Applications"]
+        self.assertEqual((ai["status"], ai["target"], ai["baseline"], ai["now"]), ("done", 3.31, 1.29, 3.5))
+        self.assertEqual(gaps["Notability: Honors"]["status"], "done")
+        speaker = gaps["Notability: Event speaker"]
+        self.assertEqual(speaker["status"], "doing")
+        self.assertIn("pitched a meetup", speaker["notes"][0])
+        self.assertEqual(self.plan()["focus"], ["AI Tools"])      # remembered without --focus
+
+    def test_bad_marks_and_no_scores(self):
+        self.run_cli(self.write("s.json", summary()))
+        self.assertIn("No gap called", self.run_cli("--mark", "G99=done").stderr)
+        self.assertIn("Bad --mark", self.run_cli("--mark", "G1=finished").stderr)
+        r = self.run_cli(self.write("e.json", {"credibility": {"empty": True}}))
+        self.assertIn("larger archive", r.stderr)
+
+
+class AppFilesTests(unittest.TestCase):
+    def test_app_files_are_up_to_date(self):
+        r = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "build_app_files.py"), "--check"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_skill_zip_has_skill_md_at_folder_top(self):
+        with zipfile.ZipFile(ROOT / "app" / "linkedin-makeover-skill.zip") as z:
+            names = z.namelist()
+        self.assertIn("linkedin-makeover/SKILL.md", names)
+        self.assertIn("linkedin-makeover/scripts/credibility_path.py", names)
 
 
 if __name__ == "__main__":

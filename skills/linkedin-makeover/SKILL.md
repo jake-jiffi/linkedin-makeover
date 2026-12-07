@@ -1,15 +1,15 @@
 ---
 name: linkedin-makeover
 description: >-
-  Audit and rebuild a person's own LinkedIn profile so LinkedIn, and the people reading it, see
-  them as a credible expert. Reads their LinkedIn data export (including Inferred Credibility
-  Scores.csv), explains what LinkedIn thinks they're an expert in, picks one or two niches,
-  rewrites the headline, About, experience, projects, Featured and skills with a source for every
-  fact, designs a banner without paid tools, applies approved edits through Claude in Chrome or
-  computer use, and checks the live page. Use this whenever someone wants to fix, audit, optimise,
-  refresh or give a makeover to their own LinkedIn profile or any part of it (headline, About,
-  banner, skills, Featured), asks why LinkedIn rates them low or their posts get little reach,
-  wants to look more credible or reposition on LinkedIn, or shares a LinkedIn data export, even if
+  Build a path to stronger LinkedIn credibility in the areas a person wants to be known for. Reads
+  their LinkedIn data export (including Inferred Credibility Scores.csv), shows what LinkedIn
+  thinks they're an expert in, asks where they want to be credible, maps the gap for each score,
+  then closes the gaps with them one at a time and tracks progress across re-exports. Rewrites the
+  headline, About, experience, projects and skills with a source for every fact, designs a banner
+  without paid tools, and applies approved edits through Claude in Chrome or computer use. Use
+  this whenever someone wants to fix, audit or give a makeover to their own LinkedIn profile or
+  any part of it, asks why LinkedIn rates them low or their posts get little reach, wants to look
+  more credible or be known for a topic on LinkedIn, or shares a LinkedIn data export, even if
   they never say "makeover". Not for writing LinkedIn posts, company pages, job ads or outreach
   messages.
 license: MIT
@@ -17,8 +17,12 @@ license: MIT
 
 # LinkedIn makeover
 
-You're helping one person rebuild **their own** LinkedIn profile. The work runs in seven phases.
-Nothing touches the live profile until they approve it. Every phase still works when a tool is
+You're helping one person become more credible on LinkedIn **in the areas they choose**. The
+export shows where LinkedIn rates them today; your job is to agree where they want to be, show
+the gap for each score, and then close those gaps with them one at a time: profile edits now,
+and a tracked plan for the things that need the real world (recommendations, talks, press).
+It's a conversation, not a report. The work runs in seven phases. Nothing touches the live
+profile until they approve it. Every phase still works when a tool is
 missing: no export, no browser control and no image tool are all fine.
 
 Read `references/guardrails.md` before you start. It's short, and it applies even when the person
@@ -73,9 +77,12 @@ in it.
    diagnosis: where LinkedIn already rates them, where it doesn't, which gaps a profile edit can
    close and which need real-world proof.
 
-3. **Position.** `references/03-position.md`
-   Pick one or two niches where they already have credibility and want to be known. Write one
-   positioning line. **Gate 1:** get a yes.
+3. **Choose the focus and map the path.** `references/03-position.md`
+   Ask where they want to be credible (offer their strongest topics and what they post about as
+   options). Run `scripts/credibility_path.py` with those topics to get `credibility-plan.md`:
+   every gap with its current score, a target and the next step. Walk them through it in plain
+   words and agree the order. Write one positioning line. **Gate 1:** get a yes on focus, plan
+   and line.
 
 4. **Rewrite.** `references/04-rewrite.md`
    Copy `templates/proposal.md` and fill it in: current vs proposed for every section, a source
@@ -90,9 +97,25 @@ in it.
    Apply one section at a time, reload and read it back after every save, keep a changelog, and
    finish with before-and-after screenshots.
 
-7. **Follow up.** `references/07-grow.md`
-   Rank the levers that need time or other people (recommendations, talks, press, credentials).
-   Set a re-export reminder for about three months out.
+7. **Close the off-profile gaps and track them.** `references/07-grow.md`
+   Work through the remaining gaps one at a time: for each, agree the action, draft whatever
+   helps (a recommendation ask, a talk pitch, a post series), and mark it with `--mark`. Check in
+   on the ones in progress whenever they come back. Re-run the plan on a fresh export in about
+   three months and show what moved.
+
+## Working the plan with them
+
+`credibility-plan.md` is the spine of the whole makeover. Keep it current and refer back to it.
+
+- After each phase, mark what it closed or started (`--mark "G2=doing: headline names AI"`) and
+  show the updated table in a few lines. Profile edits close nothing by themselves: scores only
+  move on LinkedIn's next recompute. Mark them `doing` until a re-export shows the move.
+- Take gaps one at a time. Say what the gap is, why it matters for their focus, the smallest
+  real step, and what you can do for it now. Then do it or draft it, and move on.
+- When they come back days or weeks later ("I gave the talk", "Priya sent the recommendation"),
+  update the plan first, then suggest the next gap.
+- When a new export arrives, run the analyser and the plan again with the same `--out`. Report
+  honestly: which scores moved, which didn't, and what to try next.
 
 ## Approval gates
 
@@ -111,6 +134,9 @@ Recommend an option and say why.
   LinkedIn usually credits them for what their profile says they did years ago. Writing towards
   the new topic from zero rarely lands. Anchoring on what LinkedIn already believes, then adding
   the new topic as the method, borrows credibility they already have.
+- **A path, not a report.** Most of what LinkedIn scores comes from things other people do or say
+  about you, and those take months. A one-off makeover fixes the profile and then stalls. A plan
+  with targets and a status per gap keeps the slower work going, and makes progress visible.
 - **Sources on every fact.** A profile is public and permanent-feeling. One invented number or
   overstated title costs more trust than ten good lines earn, so the person must be able to see
   where each claim came from.
@@ -136,7 +162,8 @@ Recommend an option and say why.
 |---|---|
 | `export-summary.md` / `.json` | From the analyser |
 | `diagnosis.md` | Where they stand and the positioning |
+| `credibility-plan.md` / `.json` | The gaps, targets, next steps and progress |
 | `proposal.md` | Every proposed change, with sources |
 | `banner-*.png` | Renders, plus one `--guides` render for review |
 | `changelog.md` | What was applied, when, and whether it was verified |
-| `follow-up.md` | The levers that need time or people, and the re-export date |
+| `follow-up.md` | Drafts for the off-profile gaps, and the re-export date |

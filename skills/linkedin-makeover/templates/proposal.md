@@ -43,4 +43,4 @@ Options attached. Recommended: {{n}}, because …
 
 ## Not doing (needs you or other people)
 
-See follow-up.md.
+See credibility-plan.md and follow-up.md.

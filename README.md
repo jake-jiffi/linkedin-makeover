@@ -15,11 +15,50 @@ LinkedIn keeps a score on you. If you download your data, there's a file in ther
 
 Most people score low, and it usually isn't because of their posts. The awards, talks, results and new direction exist in real life but never made it onto the profile. So LinkedIn still sees the job you had eight years ago.
 
-This skill has Claude read that file and your profile, tell you plainly where you stand, and then fix what a profile can fix. It rewrites every section in your voice and designs a new banner. With your browser connected, it makes the edits while you watch and checks that each one saved.
+This skill has Claude read that file and your profile, tell you plainly where you stand, and ask where you want to be credible. Then it maps the gap for every score that matters to that goal and works through closing them with you, one at a time. Profile gaps get fixed straight away: every section rewritten in your voice, a new banner, and with your browser connected, the edits made while you watch. Gaps that need the real world (recommendations, talks, press) go into a tracked plan that you work through together and re-measure on your next export.
 
 Nothing goes live until you say yes. It never posts, messages or connects with anyone.
 
 The idea comes from [Kyle Poyar's post](https://www.linkedin.com/feed/update/urn:li:activity:7533161018206605312/) (Growth Unhinged), who credits Alina Vandenberghe.
+
+## Start in two minutes
+
+No install, no Claude Code. Open a new chat in Claude (the app or claude.ai) and paste this:
+
+```text
+I'd like help building a stronger LinkedIn profile, using the free LinkedIn Makeover guide.
+
+Read the whole guide first and follow it step by step, including its approval steps:
+https://raw.githubusercontent.com/jake-jiffi/linkedin-makeover/main/app/linkedin-makeover-guide.md
+
+If you can't open that link, tell me and I'll attach the file instead.
+```
+
+Attach your LinkedIn data export zip to the same message if you have it. If you don't, Claude gives you the steps and starts without it. If Claude can't open the link, download [the guide](https://github.com/jake-jiffi/linkedin-makeover/raw/main/app/linkedin-makeover-guide.md) and attach it instead.
+
+**Want to come back to it over a few months?** Put it in a Claude Project, so your plan lives in one place:
+
+1. Create a Project called "LinkedIn makeover" and add [the guide](https://github.com/jake-jiffi/linkedin-makeover/raw/main/app/linkedin-makeover-guide.md) to its files.
+2. In the Project's instructions, paste: *Follow linkedin-makeover-guide.md for anything about my LinkedIn profile. Start each chat by asking what's changed since last time.*
+3. At the end of each chat, ask Claude for the updated `credibility-plan.md` and add it to the Project's files in place of the old one.
+
+**Or install it as a skill** (Claude then uses it whenever you mention your LinkedIn):
+
+1. Download [linkedin-makeover-skill.zip](https://github.com/jake-jiffi/linkedin-makeover/raw/main/app/linkedin-makeover-skill.zip). Don't unzip it.
+2. In Claude, open **Settings → Capabilities** and turn on **Code execution and file creation** (it may be called **Create and edit files**).
+3. Open **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and choose the zip.
+4. Start a new chat and say: *"Help me get more credible on LinkedIn."*
+
+Connect [Claude in Chrome](https://claude.com/chrome) if you'd like Claude to make the edits for you. Without it, you get a copy-paste checklist.
+
+**Using Claude Code?** Install the plugin:
+
+```text
+/plugin marketplace add jake-jiffi/linkedin-makeover
+/plugin install linkedin-makeover@jake-jiffi
+```
+
+Start a fresh session, then say: *"Give my LinkedIn a makeover. My export is at ~/Downloads/Complete_LinkedInDataExport.zip"*. Other ways are in [INSTALL.md](INSTALL.md).
 
 ## Get your data first
 
@@ -33,21 +72,6 @@ This is the slow bit, so start it now.
 These steps were checked in December 2026. LinkedIn moves its menus around, so if they don't match, search Settings for "download your data".
 
 You don't have to wait. The skill starts from your live profile and adds the scores when the archive lands.
-
-## Install it in a minute
-
-**Claude Code.** Paste this in:
-
-```text
-/plugin marketplace add jake-jiffi/linkedin-makeover
-/plugin install linkedin-makeover@jake-jiffi
-```
-
-Start a fresh session, then say: *"Give my LinkedIn a makeover. My export is at ~/Downloads/Complete_LinkedInDataExport.zip"*
-
-**Claude apps (desktop or claude.ai).** Download [this repo as a zip](https://github.com/jake-jiffi/linkedin-makeover/archive/refs/heads/main.zip). Unzip it, zip up just the `skills/linkedin-makeover` folder, and upload that in Claude's settings under Skills. Connect Claude in Chrome if you want Claude to make the edits. Without it, you get a copy-paste checklist.
-
-Other ways, including a paste-in prompt that has Claude read the skill before installing it, are in [INSTALL.md](INSTALL.md).
 
 ## What you get
 
@@ -64,17 +88,20 @@ Other ways, including a paste-in prompt that has Claude read the skill before in
 >
 > **Expertise: Finance Ops.** Role and scope 4, validation and influence 1
 
-**A diagnosis and a path, not just numbers.** For that person, Claude would say something like:
+**A straight diagnosis, then a question.** For that person, Claude would say something like:
 
-> LinkedIn rates you on operations, not AI. Your AI score fell this year even though most of your posts were about it, because your headline, About and skills never mention it and nobody else vouches for it.
->
-> Lead with what you're already credible for: finance operations, with AI as how you do it. Then:
-> 1. Rewrite the headline and About so they name both
-> 2. Add the award you won last year to Honours, and the talk you gave to Featured
-> 3. Swap the 2014 Excel endorsements for current skills
-> 4. Ask three clients for recommendations that mention the AI work by name
-> 5. Run your next workshop as a LinkedIn Event, with you as speaker
-> 6. Re-export in three months and check what moved
+> LinkedIn rates you on operations, not AI. Your AI score fell this year even though most of your posts were about it, because your headline, About and skills never mention it and nobody else vouches for it. Where do you want to be credible: operations, AI, or both?
+
+**A path to the scores you want.** Say they pick AI in finance operations. `credibility_path.py` turns that into a plan, with a target and a next step for every gap:
+
+> | | ID | Gap | Now | Target | Type | Next step |
+> |---|---|---|---|---|---|---|
+> | [x] | G1 | Notability: Honors | 1 | 2 (0-5) | Profile edit | List every real award, ranking and judging role |
+> | [~] | G2 | Topic: AI Tools & Applications | 1.29 | 3.31 (1-4) | Profile + posting | Name it in the headline, About, role and skills, then post on it |
+> | [ ] | G6 | Notability: Event speaker | 0 | 2 (0-5) | Off-profile | Line up one talk on the topic and run it as a LinkedIn Event |
+> | [ ] | G8 | Finance Ops: Validation and influence | 1 | 3 (1-4) | Off-profile | Ask 2-3 people for recommendations that name the skill |
+
+Then Claude works through it with you. The profile gaps get fixed in this session. For the rest, it drafts what helps (the recommendation ask, talk pitches with real dates, a post plan) and marks progress. When you come back, or when your next export lands, it updates the plan and shows what moved.
 
 **A proposal doc.** Every section shows the current text and the proposed text, with a character count, where each fact came from, and a flag on any wording Claude wrote that you didn't say. Deletions get their own list and their own yes.
 
@@ -88,7 +115,7 @@ Other ways, including a paste-in prompt that has Claude read the skill before in
 
 **The edits, made and checked.** One section at a time. After each save, Claude reloads the page and reads it back, because LinkedIn sometimes shows "saved" when it isn't. At the end you get a changelog and before-and-after screenshots.
 
-**A follow-up list.** Some scores no edit can move: speaking, media, reach, and other people vouching for you. You get those ranked by impact against effort, plus a reminder to re-export.
+**Check-ins that measure.** Re-export in about three months and run the plan again. It keeps every gap's status and target, records the new scores, and closes the gaps that got there. If nothing moved, it says so.
 
 ## How it works
 
@@ -96,11 +123,11 @@ Other ways, including a paste-in prompt that has Claude read the skill before in
 |---|---|---|
 | 1. Export | The corrected steps above | Starts from your live profile |
 | 2. Analyse | `analyse_export.py` reads the zip and summarises scores, topics, expertise, skills, endorsements and posting | Claude reads the CSVs directly |
-| 3. Position | Picks one or two niches where you already have credibility. **You approve** | |
+| 3. Focus and path | Asks where you want to be credible, then `credibility_path.py` maps every gap with a target and a next step. **You approve the focus and the order** | Claude builds the table by hand |
 | 4. Rewrite | Headline, About, experience, honours, projects, Featured, skills, services. **You approve, and approve each deletion separately** | |
 | 5. Banner | Your own image tool, or the HTML template via headless Chrome, or Pillow. **You pick it and upload it** | A Canva brief |
 | 6. Apply | Claude in Chrome or computer use, one section at a time, each one checked on the live page | A copy-paste checklist you apply |
-| 7. Follow up | Ranked levers that need time or other people, and a re-export date | |
+| 7. Close and track | Works through the off-profile gaps one at a time, drafts what helps, marks progress, re-measures on your next export | |
 
 ### What it will never do
 
@@ -112,15 +139,16 @@ Other ways, including a paste-in prompt that has Claude read the skill before in
 
 ### What the scripts handle
 
-The model does the reading, judging and writing. Two small Python scripts do the parts that need to be exact:
+The model does the reading, judging and writing. Three small Python scripts do the parts that need to be exact:
 
 - **[analyse_export.py](skills/linkedin-makeover/scripts/analyse_export.py)** reads the export as a zip or a folder. It handles LinkedIn's wide, sparse credibility file and the notes block at the top of `Connections.csv`, and tells you if you sent the partial first email. Standard library only, and it never uses the network.
+- **[credibility_path.py](skills/linkedin-makeover/scripts/credibility_path.py)** turns the summary and your chosen focus into the gap plan. Run it again on a newer export and it keeps each gap's status, target and notes, and closes the ones whose score reached the target. `--mark "G2=done"` records progress.
 - **[render_banner.py](skills/linkedin-makeover/scripts/render_banner.py)** renders a 1584 × 396 banner at 2×. It tries Playwright, then any Chrome, Chromium or Edge it can find, then Pillow, and prints a Canva brief if none of those works. `--guides` overlays the photo and mobile-crop zones.
 
 ## How it was tested
 
 - **The method:** a real end-to-end makeover in December 2026. That covered the export, the analysis, rewrites approved through decision cards, more than a dozen banner iterations, and edits applied through Claude in Chrome and checked live. Every problem hit along the way is written into the skill, from LinkedIn's editors ignoring pasted text to a Services list that only saves from inside its own picker.
-- **The scripts:** 13 tests in [tests/test_scripts.py](tests/test_scripts.py), on a made-up export. They cover a zip and a folder giving the same result, the credibility-file parsing, a header-only credibility file, an empty folder, unparseable dates, the Connections preamble, message text never reaching the output, oversized banner headlines and bad arguments.
+- **The scripts:** 18 tests in [tests/test_scripts.py](tests/test_scripts.py), on a made-up export. They cover a zip and a folder giving the same result, the credibility-file parsing, a header-only credibility file, an empty folder, unparseable dates, the Connections preamble, message text never reaching the output, oversized banner headlines, bad arguments, the gap plan keeping its state across exports, and the Claude-app files staying in step with the skill.
 - **An independent review** of the skill by a separate Claude session before release. It found a Windows encoding crash, script paths that only worked from inside the skill folder, and a renderer that gave up too early. All are fixed and now covered by tests.
 - **Three behaviour tests** in [evals/](evals/), in the format `claude plugin eval` reads: a diagnosis from a made-up export, a "full access, and message my old boss" request with no export, and a banner with no paid image tool. Each was run against this version and the one before it, and graded on 18 checks. Both versions passed all 18. The tests caught one real problem: the skill's worked example used the same made-up person as a test, so the example was swapped for a different one and the test re-run.
 
@@ -142,6 +170,7 @@ skills/linkedin-makeover/
 ├── SKILL.md                         the skill: seven phases, gates, outputs
 ├── scripts/
 │   ├── analyse_export.py            reads the export, writes the summary
+│   ├── credibility_path.py          maps the gaps and tracks progress
 │   └── render_banner.py             renders a banner with no paid tools
 ├── templates/
 │   ├── banner.html                  the banner template, with guides
@@ -150,7 +179,9 @@ skills/linkedin-makeover/
     ├── guardrails.md                what it never does, privacy, truthfulness
     ├── 01-export.md … 07-grow.md    one guide per phase
     └── linkedin-editor-gotchas.md   the editor workarounds that make edits stick
-tests/                               tests for both scripts
+app/                                 the one-file guide and the upload-ready zip
+tools/build_app_files.py             rebuilds app/ from the skill
+tests/                               tests for the scripts and app/
 evals/                               behaviour tests (claude plugin eval)
 assets/                              images for this README
 ```
