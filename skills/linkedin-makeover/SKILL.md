@@ -113,7 +113,9 @@ in it.
 - Take gaps one at a time. Say what the gap is, why it matters for their focus, the smallest
   real step, and what you can do for it now. Then do it or draft it, and move on.
 - When they come back days or weeks later ("I gave the talk", "Priya sent the recommendation"),
-  update the plan first, then suggest the next gap.
+  update the plan first, then suggest the next gap. If a gate is still waiting on them (say the
+  positioning line), ask for it again in one line, because the profile gaps can't move without it.
+- Use the dates they give you in notes ("talk booked for 12 March"), not just today's date.
 - When a new export arrives, run the analyser and the plan again with the same `--out`. Report
   honestly: which scores moved, which didn't, and what to try next.
 

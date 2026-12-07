@@ -237,6 +237,12 @@ class PathTests(unittest.TestCase):
         self.assertIn("pitched a meetup", speaker["notes"][0])
         self.assertEqual(self.plan()["focus"], ["AI Tools"])      # remembered without --focus
 
+    def test_free_text_focus_matches_by_word(self):
+        self.run_cli(self.write("s.json", summary()), "--focus", "AI in finance")
+        areas = [g["area"] for g in self.plan()["gaps"]]
+        self.assertIn("Topic: AI Tools & Applications", areas)
+        self.assertEqual(self.plan()["unmatched"], [])
+
     def test_bad_marks_and_no_scores(self):
         self.run_cli(self.write("s.json", summary()))
         self.assertIn("No gap called", self.run_cli("--mark", "G99=done").stderr)

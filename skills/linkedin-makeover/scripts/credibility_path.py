@@ -50,12 +50,22 @@ TOPIC_FLOOR = 3.0  # on the 1-4 scale; roughly where a profile's strongest topic
 TOPIC_FIRST_STEP = ("both", "Name the topic in the headline, About, the current role and skills, then post on it regularly.")
 
 
+STOPWORDS = {"in", "of", "for", "and", "the", "to", "on", "with", "an", "my", "be", "known", "at"}
+
+
 def match_topics(focus, topics):
     names = [t["topic"] for t in topics]
     found, missing = [], []
-    for term in focus:
+    def search(term):
         pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(term), re.I)
-        hits = [n for n in names if pat.search(n)]
+        return [n for n in names if pat.search(n)]
+
+    for term in focus:
+        hits = search(term)
+        if not hits:  # a phrase like "AI in finance operations": try its words one by one
+            for word in re.findall(r"[A-Za-z0-9&+#]+", term):
+                if len(word) >= 2 and word.lower() not in STOPWORDS:
+                    hits += [h for h in search(word) if h not in hits]
         if hits:
             found += [h for h in hits if h not in found]
         else:
